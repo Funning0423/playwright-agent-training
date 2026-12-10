@@ -4,7 +4,7 @@
 
 ## 打开方式
 
-1. 直接双击 [index.html](/Users/shineanl/Documents/Codex/playwright-agent-training/index.html)
+1. 直接双击 [index.html](./index.html)
 2. 或在当前目录启动本地静态服务器，例如：
 
 ```bash
@@ -40,3 +40,11 @@ assets/playwright-recording-demo.mp4
 ```bash
 npm test
 ```
+
+---
+
+## ⚖️ 许可、不可商用与免责声明 · License, Non-Commercial Use & Disclaimer
+
+- **非商用许可 · Non-Commercial License**：本仓库中由作者（`Funning0423`）整理的培训网页、示例脚本与文档采用 [Non-Commercial License](./LICENSE)，**仅限个人学习、内部交流与非商业使用**。未经作者书面授权，禁止用于商业培训售卖、收费分发或商业课程直接搬运。
+- **第三方声明 · Third-Party Notices**：教程中提及的 Playwright 及各类 AI Agent 工具名称、商标与官方文档均归各自权利人所有。
+- **免责声明 · Disclaimer**：本培训材料按 **“现状（AS IS）”** 提供，仅供自动化流程学习与演示参考。使用者在真实业务系统中运行自动化脚本时，应自行遵守目标网站/系统的使用条款与合规要求，因不当使用引发的任何后果由使用者自行承担。
