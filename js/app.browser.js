@@ -1,33 +1,32 @@
 (function () {
   const STORAGE_KEYS = {
     progress: "tutorialProgress",
-    promptDraft: "promptBuilderDraft",
-    review: "reviewChecklist",
-    testStatus: "testStatus"
+    legacyDraft: "promptBuilderDraft",
+    review: "training.album.review",
+    testStatus: "training.album.testStatus"
   };
 
   const defaultPromptDraft = {
-    workflowName: "直播老师权限同步",
-    goal: "根据老师信息找到准确账号并执行权限同步",
-    inputs: ["老师姓名", "用户 ID（可选）"],
-    output: "成功名单、失败名单、失败原因、日志",
-    runMode: "Headless，从登录开始全自动",
-    manualPolicy: "默认不允许",
-    rules: "零条停止、多条校准、无法唯一匹配则停止",
-    successCriteria: "出现明确同步成功提示",
-    recordedCode: `await page.goto('https://edu-admin.qlchat.com/login?...');
-await page.getByRole('img').click();
-await page.getByRole('button', { name: '同意协议（4s）' }).click();
-await page.goto('https://login.work.weixin.qq.com/...');
-await page.getByRole('link', { name: '继续在浏览器中登录访问' }).click();`,
-    extraLimits: "不得新增扫码、不得默认第一条"
+    workflowName: "相册图片检索",
+    goal: "根据图片名称查找并选择唯一匹配的照片",
+    inputs: ["图片名称"],
+    output: "选中结果或停止原因",
+    runMode: "仅在演示相册运行",
+    manualPolicy: "出现异常时停止并报告",
+    rules: "仅匹配一项时选择，零项或重名时停止",
+    successCriteria: "显示“已选中：”和目标图片名称",
+    recordedCode: `await page.goto('https://funning0423.github.io/playwright-agent-training/#photo-demo');
+await page.getByRole('searchbox', { name: '图片名称' }).fill('海岸日落');
+await page.getByRole('button', { name: '查询相册' }).click();
+await page.getByRole('button', { name: '选择 海岸日落', exact: true }).click();`,
+    extraLimits: "只使用虚构样本，不得默认选择第一条"
   };
 
   const CRITICAL_REVIEW_ITEMS = {
-    preserveLoginFlow: "保留自动登录与协议确认，不得改成人工扫码",
+    useSampleData: "只使用虚构样本，不输入个人信息或凭据",
     noFirstResultAssumption: "禁止默认选择第一条搜索结果",
-    handleDuplicateNames: "必须处理重名校准，无法唯一匹配时停止",
-    verifySuccessSignal: "必须验证明确的同步成功提示"
+    handleDuplicateNames: "必须处理重名情况，无法唯一匹配时停止",
+    verifySuccessSignal: "必须核对最终选中的图片名称"
   };
 
   function loadState(key, fallback) {
@@ -40,11 +39,11 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
   }
 
   function saveState(key, value) {
-    localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(value));
+    try { localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(value)); } catch { /* Session only. */ }
   }
 
   function clearTrainingState() {
-    Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
+    try { Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key)); } catch { /* Storage unavailable. */ }
   }
 
   function validatePromptFields(draft) {
@@ -88,7 +87,7 @@ ${inputLines}
 # 输出结果
 ${draft.output}
 
-# 已验证操作
+# 录制参考
 \`\`\`ts
 ${draft.recordedCode}
 \`\`\`
@@ -97,8 +96,8 @@ ${draft.recordedCode}
 ${draft.rules}
 
 # 不允许修改的流程事实
-- 录制中已经成功执行的步骤必须保留
-- 不得擅自增加人工扫码、手动登录或授权
+- 先核对录制步骤和预期结果
+- 不得绕过授权或输入真实凭据
 - 不得默认选择搜索结果第一条
 ${draft.extraLimits ? `- ${draft.extraLimits}` : ""}
 
@@ -344,7 +343,7 @@ ${draft.successCriteria}
     const checklistRoot = document.getElementById("review-checklist");
     const summaryNode = document.getElementById("review-summary");
     const reviewState = loadState("review", {
-      preserveLoginFlow: false,
+      useSampleData: false,
       noFirstResultAssumption: false,
       handleDuplicateNames: false,
       verifySuccessSignal: false
@@ -368,13 +367,13 @@ ${draft.successCriteria}
 
     const testGrid = document.getElementById("test-grid");
     const defaultTestStatus = {
-      login: "pending",
+      album: "pending",
       query: "pending",
       dryrun: "pending",
       single: "pending",
       batch: "pending"
     };
-    const testStatus = loadState("testStatus", defaultTestStatus);
+    const testStatus = loadState("testStatus", { ...defaultTestStatus });
 
     const renderTestStatus = () => {
       testGrid.querySelectorAll(".test-card").forEach((card) => {
@@ -413,14 +412,15 @@ ${draft.successCriteria}
     const addTagButton = document.getElementById("add-input-tag");
     const tagEntry = document.getElementById("input-tag-entry");
     const tagList = document.getElementById("input-tags");
-    const draft = loadState("promptDraft", defaultPromptDraft);
+    const draft = JSON.parse(JSON.stringify(defaultPromptDraft));
 
     const renderTags = () => {
       tagList.innerHTML = "";
       draft.inputs.forEach((value, index) => {
         const chip = document.createElement("div");
         chip.className = "tag-chip";
-        chip.innerHTML = `<span>${value}</span><button type="button" aria-label="删除参数">×</button>`;
+        chip.innerHTML = `<span></span><button type="button" aria-label="删除参数">×</button>`;
+        chip.querySelector("span").textContent = value;
         chip.querySelector("button").addEventListener("click", () => {
           draft.inputs.splice(index, 1);
           persist();
@@ -442,7 +442,6 @@ ${draft.successCriteria}
     };
 
     const persist = () => {
-      saveState("promptDraft", draft);
       renderTags();
       preview.textContent = buildPrompt(draft);
     };
@@ -453,7 +452,6 @@ ${draft.successCriteria}
         return;
       }
       draft[target.name] = target.value;
-      saveState("promptDraft", draft);
       preview.textContent = buildPrompt(draft);
     });
 
@@ -493,7 +491,13 @@ ${draft.successCriteria}
     });
 
     const copyPrompt = async () => {
-      const copied = await copyText(preview.textContent);
+      const errors = validatePromptFields(draft);
+      if (errors.length) {
+        feedback.textContent = "请先补全必填项：" + errors.join("、");
+        feedback.scrollIntoView({ block: "center" });
+        return;
+      }
+      const copied = await copyText(buildPrompt(draft));
       flashButton(copyButton, copied ? "已复制" : "手动复制");
       flashButton(floatingCopy, copied ? "Prompt 已复制" : "请手动复制");
     };

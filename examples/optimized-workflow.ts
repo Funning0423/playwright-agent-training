@@ -1,15 +1,12 @@
-const targetRows = page.getByRole("row").filter({ hasText: teacherName });
-const count = await targetRows.count();
+import { test, expect } from '@playwright/test';
 
-if (count === 0) {
-  throw new Error(`未找到老师：${teacherName}`);
-}
-
-if (count > 1) {
-  throw new Error(`存在多个同名结果，禁止默认选择第一条：${teacherName}`);
-}
-
-const targetRow = targetRows.first();
-await expect(targetRow).toContainText(teacherName);
-await targetRow.getByRole("button", { name: "修改" }).click();
-await page.getByRole("button", { name: "同步" }).click();
+test('相册图片检索', async ({ page }) => {
+  const name = '海岸日落';
+  await page.goto('https://funning0423.github.io/playwright-agent-training/#photo-demo');
+  await page.getByRole('searchbox', { name: '图片名称' }).fill(name);
+  await page.getByRole('button', { name: '查询相册' }).click();
+  const status = page.locator('#photo-status');
+  await expect(status).toHaveText('找到 1 项');
+  await page.getByRole('button', { name: '选择 ' + name, exact: true }).click();
+  await expect(status).toHaveText('已选中：' + name);
+});

@@ -5,15 +5,15 @@ import { getReviewSummary, getTrainingProgress } from "../js/training-state.js";
 
 test("getReviewSummary blocks implementation when critical items are unchecked", () => {
   const summary = getReviewSummary({
-    preserveLoginFlow: false,
+    useSampleData: false,
     noFirstResultAssumption: true,
     handleDuplicateNames: false,
     verifySuccessSignal: true
   });
 
   assert.equal(summary.canProceed, false);
-  assert.match(summary.riskText, /保留自动登录与协议确认/);
-  assert.match(summary.riskText, /处理重名校准/);
+  assert.match(summary.riskText, /只使用虚构样本/);
+  assert.match(summary.riskText, /处理重名情况/);
 });
 
 test("getTrainingProgress returns rounded completion percentage", () => {

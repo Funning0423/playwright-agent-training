@@ -61,7 +61,7 @@ export function initChecklist() {
   const checklistRoot = document.getElementById("review-checklist");
   const summaryNode = document.getElementById("review-summary");
   const reviewState = loadState("review", {
-    preserveLoginFlow: false,
+    useSampleData: false,
     noFirstResultAssumption: false,
     handleDuplicateNames: false,
     verifySuccessSignal: false
@@ -86,13 +86,13 @@ export function initChecklist() {
 
   const testGrid = document.getElementById("test-grid");
   const defaultTestStatus = {
-    login: "pending",
+    album: "pending",
     query: "pending",
     dryrun: "pending",
     single: "pending",
     batch: "pending"
   };
-  const testStatus = loadState("testStatus", defaultTestStatus);
+  const testStatus = loadState("testStatus", { ...defaultTestStatus });
 
   const renderTestStatus = () => {
     testGrid.querySelectorAll(".test-card").forEach((card) => {

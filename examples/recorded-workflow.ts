@@ -1,10 +1,8 @@
-await page.goto("https://edu-admin.qlchat.com/login?...");
-await page.getByRole("img").click();
-await page.getByRole("button", { name: "同意协议（4s）" }).click();
-await page.goto("https://login.work.weixin.qq.com/...");
-await page.getByRole("link", { name: "继续在浏览器中登录访问" }).click();
-await page.goto("https://edu-admin.qlchat.com/teacherSetting/liveTeacher");
-await page.getByRole("textbox", { name: "用户昵称" }).fill("杨继昆");
-await page.getByRole("button", { name: "查询" }).click();
-await page.getByRole("button", { name: "修改" }).click();
-await page.getByRole("button", { name: "同步" }).click();
+import { test } from '@playwright/test';
+
+test('相册图片检索', async ({ page }) => {
+  await page.goto('https://funning0423.github.io/playwright-agent-training/#photo-demo');
+  await page.getByRole('searchbox', { name: '图片名称' }).fill('海岸日落');
+  await page.getByRole('button', { name: '查询相册' }).click();
+  await page.getByRole('button', { name: '选择 海岸日落', exact: true }).click();
+});

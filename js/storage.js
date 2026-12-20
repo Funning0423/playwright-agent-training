@@ -1,8 +1,8 @@
 const STORAGE_KEYS = {
   progress: "tutorialProgress",
-  promptDraft: "promptBuilderDraft",
-  review: "reviewChecklist",
-  testStatus: "testStatus"
+  legacyDraft: "promptBuilderDraft",
+  review: "training.album.review",
+  testStatus: "training.album.testStatus"
 };
 
 export function loadState(key, fallback) {
@@ -15,9 +15,9 @@ export function loadState(key, fallback) {
 }
 
 export function saveState(key, value) {
-  localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(value));
+  try { localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(value)); } catch { /* Session only. */ }
 }
 
 export function clearTrainingState() {
-  Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
+  try { Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key)); } catch { /* Storage unavailable. */ }
 }

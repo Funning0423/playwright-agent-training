@@ -3,11 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>从录制到 Skill · Playwright × Agent 发布会教程</title>
+    <meta name="description" content="用虚构相册练习 Playwright 录制，生成 Agent 提示词，验证唯一命中、零结果和重名三种情况。" />
+    <title>从录制到 Skill · Playwright × Agent 交互教程</title>
     <link rel="stylesheet" href="./css/variables.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
+    <style>
+      @media (max-width: 1240px), (max-height: 600px) {
+        .keynote-topbar { position: static; grid-template-columns: minmax(0, 1fr); }
+        .hero-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+        .hero-nav a { flex: none; width: auto; padding: 12px; font-size: 14px; }
+        .floating-tools { display: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
     <script defer src="./js/app.browser.js"></script>
   </head>
   <body>
@@ -45,14 +55,14 @@
       <main class="keynote-content">
         <section class="hero-stage training-section" id="cover" data-section="cover">
           <div class="hero-stage-copy">
-            <p class="eyebrow">发布会式培训教程</p>
-            <h1>录下真实工作流，交给 Agent 写脚本，<br />最后封成 Skill。</h1>
+            <p class="eyebrow">Playwright × Agent</p>
+            <h1>录下操作流程，交给 Agent 写脚本，<br />最后封成 Skill。</h1>
             <p class="hero-lead">
-              这套方法面向<strong>所有需要做重复性后台操作的同事</strong>，不需要你会写代码。你只需要：把平时手动做的操作录一遍，告诉 Agent 业务规则，剩下的工程化和封装交给它。最终成果是团队里任何人都能一句话调用的 Skill。
+            用一个虚构相册，练习把点击和输入录成代码，再写清遇到重名或找不到图片时该怎么办。最后，把验证过的脚本整理成可复用的 Skill。
             </p>
             <div class="hero-actions">
               <button class="primary-button" type="button" data-scroll-target="#why">开始讲解</button>
-              <button class="ghost-button" type="button" data-scroll-target="#recording">跳到实操视频</button>
+              <button class="ghost-button" type="button" data-scroll-target="#photo-demo">试用演示相册</button>
             </div>
           </div>
 
@@ -60,7 +70,7 @@
             <div class="hero-signal-card">
               <span>核心思路</span>
               <strong>你录操作 → Agent 写脚本 → 封成 Skill → 团队复用</strong>
-              <p>一次投入，长期受益。以后遇到同类需求，一句话就能调起自动化。</p>
+              <p>从一条操作记录开始，逐步补齐判断规则和验收条件。</p>
             </div>
             <div class="hero-stage-flow">
               <span><i class="flow-num">1</i>录工作流</span>
@@ -81,7 +91,7 @@
             <div class="section-badge">01</div>
             <p class="eyebrow">01 · 背景与原理</p>
             <h2>为什么要用这套方法？</h2>
-            <p>很多团队尝试自动化都卡在同一个地方：不是工具不行，而是没人能把”我平时怎么操作的”准确地传达给机器。这套方法的核心就是——先用录制工具把你的真实操作录下来，再让 Agent 在此基础上补充工程化逻辑。</p>
+            <p>录制让 Agent 看到你点了哪里。至于搜不到结果怎么办、什么时候必须停止，还需要你把判断规则写出来。</p>
           </div>
 
           <div class="reason-grid compact-grid reveal">
@@ -98,14 +108,14 @@
             <article class="spotlight-card">
               <span>最终效果</span>
               <strong>一次录制，长期复用</strong>
-              <p>跑通后封成 Skill，以后团队里任何人都能用一句话触发，不需要重新录制或重新写脚本。</p>
+              <p>把输入和选择条件提取成参数。换一个图片名称，就能验证另一种查询结果。</p>
             </article>
           </div>
 
           <div class="principle-strip light-principles reveal">
             <article>
-              <h3>录制 = 事实</h3>
-              <p>你录下来的每一步操作都是真实验证过的流程，Agent 不能随意修改这些步骤——比如把自动登录改成手动扫码。</p>
+              <h3>先验证录制步骤</h3>
+              <p>先确认录制步骤符合预期，再让 Agent 补充检查。只有一条成功记录，还不能证明所有输入都能正常处理。</p>
             </article>
             <article>
               <h3>规则 = 人来补</h3>
@@ -113,7 +123,7 @@
             </article>
             <article>
               <h3>Skill = 复用</h3>
-              <p>把跑通的脚本、Prompt 和说明打包成 Skill，团队其他人不需要懂技术，直接安装调用就行。</p>
+              <p>把跑通的脚本、Prompt 和说明打包成 Skill，写清依赖、权限和测试方法。</p>
             </article>
           </div>
         </section>
@@ -123,7 +133,7 @@
             <div class="section-badge">02</div>
             <p class="eyebrow">02 · 开始前准备</p>
             <h2>动手前，先准备两样东西。</h2>
-            <p>一是想清楚你要自动化的那个流程长什么样；二是装好需要的软件。两件事各花 10 分钟。</p>
+            <p>一是想清楚你要自动化的那个流程长什么样；二是装好需要的软件。</p>
           </div>
 
           <div class="two-column-showcase airy-showcase reveal">
@@ -131,10 +141,10 @@
               <h3>第一步：想清楚你的流程</h3>
               <p>录制前先回答这 4 个问题。想清楚了再录，后面每一步都会顺很多。</p>
               <div class="focus-points">
-                <div><strong>流程名称</strong><span>例如“直播老师权限同步”</span></div>
-                <div><strong>输入与输出</strong><span>老师姓名、结果日志、失败原因</span></div>
-                <div><strong>异常规则</strong><span>零结果停止，多结果校准</span></div>
-                <div><strong>禁止事项</strong><span>不能扫码兜底，不能默认第一条</span></div>
+                <div><strong>流程名称</strong><span>例如“相册图片检索”</span></div>
+                <div><strong>输入与输出</strong><span>图片名称、结果日志、失败原因</span></div>
+                <div><strong>异常规则</strong><span>零结果停止，多结果停止</span></div>
+                <div><strong>禁止事项</strong><span>不能忽略重名，不能默认第一条</span></div>
               </div>
             </article>
 
@@ -151,12 +161,12 @@
                 <button type="button" class="selector-card" data-switch-target="playwright">Playwright</button>
                 <button type="button" class="selector-card" data-switch-target="editor">代码编辑器</button>
                 <button type="button" class="selector-card" data-switch-target="agent">智能体</button>
-                <button type="button" class="selector-card" data-switch-target="video">实操视频</button>
+                <button type="button" class="selector-card" data-switch-target="video">演示相册</button>
               </div>
               <div class="switch-panels">
                 <article class="switch-panel is-active" data-switch-panel="browser">
                   <strong>浏览器</strong>
-                  <p>推荐 Chrome 或 Edge 最新版，录制时尽量贴近真实业务环境。</p>
+                  <p>推荐 Chrome 或 Edge 最新版，录制时请使用演示环境。</p>
                 </article>
                 <article class="switch-panel" data-switch-panel="node">
                   <strong>Node.js</strong>
@@ -175,8 +185,8 @@
                   <p>至少准备一个可用智能体，用来接收 Prompt、生成脚本和安装 Skill。</p>
                 </article>
                 <article class="switch-panel" data-switch-panel="video">
-                  <strong>实操视频</strong>
-                  <p>准备一段你自己录的 Playwright 视频，培训时直接播放，比纯文字更直观。</p>
+                  <strong>演示相册</strong>
+                  <p>本页提供虚构相册，输入图片名称即可练习查询和选择。</p>
                 </article>
               </div>
             </div>
@@ -185,7 +195,7 @@
           <div class="platform-grid compact-grid" style="margin-top: 32px;">
             <article class="platform-card">
               <span>macOS</span>
-              <p>Homebrew + Node LTS，最省心。</p>
+              <p>可通过 Homebrew 安装 Node.js。</p>
             </article>
             <article class="platform-card">
               <span>Windows</span>
@@ -193,7 +203,7 @@
             </article>
             <article class="platform-card">
               <span>通用要求</span>
-              <p>准备可登录后台的测试账号和低风险样本数据。</p>
+              <p>只使用虚构样本，不要录入真实个人资料或凭据。</p>
             </article>
           </div>
         </section>
@@ -202,7 +212,7 @@
           <div class="stage-heading reveal">
             <div class="section-badge">03</div>
             <p class="eyebrow">03 · 安装步骤</p>
-            <h2>跟着做，5 分钟装完。</h2>
+            <h2>安装录制工具。</h2>
             <p>只装必要的东西，一步一步来。如果你已经装过 Node.js，可以直接跳到 Step 2。</p>
           </div>
 
@@ -271,19 +281,19 @@
             <article class="spotlight-card">
               <span>第一步</span>
               <strong>启动录制器</strong>
-              <p>打开终端，运行下面的命令。把网址换成你实际要操作的后台地址。</p>
+              <p>在安装好 Playwright 的目录中运行以下命令，打开演示相册。</p>
               <div class="code-block compact">
                 <div class="code-toolbar">
                   <span>终端命令</span>
                   <button type="button" class="copy-button" data-copy-target="codegen-cmd">复制</button>
                 </div>
-                <pre id="codegen-cmd"><code>npx playwright codegen https://edu-admin.qlchat.com</code></pre>
+                <pre id="codegen-cmd"><code>npx playwright codegen https://funning0423.github.io/playwright-agent-training/#photo-demo</code></pre>
               </div>
             </article>
             <article class="spotlight-card">
               <span>第二步</span>
               <strong>按流程操作一遍</strong>
-              <p>Playwright 会自动打开浏览器。从登录页开始，像平时工作一样操作一遍，所有点击、输入、跳转都会被自动记录。不用管代码好不好看，录制的目的是记录事实。</p>
+              <p>在录制窗口中输入「海岸日落」，点击「查询相册」，再选择唯一结果。</p>
             </article>
             <article class="spotlight-card">
               <span>第三步</span>
@@ -291,10 +301,48 @@
               <p>操作完成后，点录制面板上的”复制”按钮，把代码保存下来。录完建议回放一遍，确认没有遗漏关键步骤——这段代码后面要交给 Agent 使用。</p>
             </article>
           </div>
+          <article class="spotlight-card" id="photo-demo" style="scroll-margin-top: 7rem">
+            <h3>试一试，查找一张照片</h3>
+            <p>输入「海岸日落」并查询，再选择唯一结果。用「星空」试试零结果，用「林间小径」试试重名。所有数据均为虚构。</p>
+            <form class="prompt-form" id="photo-search" autocomplete="off">
+              <label for="photo-query">图片名称</label>
+              <input id="photo-query" type="search" required maxlength="40" />
+              <button class="ghost-button" type="submit">查询相册</button>
+            </form>
+            <p id="photo-status" role="status">等待查询</p>
+            <div id="photo-results"></div>
+          </article>
+          <script>
+            (() => {
+              const titles = ['海岸日落', '林间小径', '林间小径'];
+              const query = document.getElementById('photo-query');
+              const status = document.getElementById('photo-status');
+              const results = document.getElementById('photo-results');
+              query.addEventListener('input', () => {
+                results.replaceChildren();
+                status.textContent = '等待查询';
+              });
+              document.getElementById('photo-search').addEventListener('submit', event => {
+                event.preventDefault();
+                results.replaceChildren();
+                const matches = titles.filter(title => title === query.value.trim());
+                status.textContent = '找到 ' + matches.length + ' 项';
+                if (matches.length !== 1) return;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'primary-button';
+                button.textContent = '选择 ' + matches[0];
+                button.addEventListener('click', () => {
+                  status.textContent = '已选中：' + matches[0];
+                });
+                results.append(button);
+              });
+            })();
+          </script>
 
           <div class="tab-panel" data-tabs>
             <div class="tab-list" role="tablist" aria-label="录制代码切换">
-              <button type="button" role="tab" aria-selected="true" class="tab-button" data-tab-target="recorded">录制结果</button>
+              <button type="button" role="tab" aria-selected="true" class="tab-button" data-tab-target="recorded">录制示例</button>
               <button type="button" role="tab" aria-selected="false" class="tab-button" data-tab-target="optimized">Agent 优化后</button>
               <button type="button" role="tab" aria-selected="false" class="tab-button" data-tab-target="reason">讲解重点</button>
             </div>
@@ -302,19 +350,14 @@
               <section class="tab-pane is-active" role="tabpanel" data-tab-panel="recorded">
                 <div class="code-block">
                   <div class="code-toolbar">
-                    <span>Playwright 原始录制</span>
+                    <span>Playwright 录制示例</span>
                     <button type="button" class="copy-button" data-copy-target="recorded-code">复制代码</button>
                   </div>
-                  <pre id="recorded-code"><code>await page.goto('https://edu-admin.qlchat.com/login?...');
-await page.getByRole('img').click();
-await page.getByRole('button', { name: '同意协议（4s）' }).click();
-await page.goto('https://login.work.weixin.qq.com/...');
-await page.getByRole('link', { name: '继续在浏览器中登录访问' }).click();
-await page.goto('https://edu-admin.qlchat.com/teacherSetting/liveTeacher');
-await page.getByRole('textbox', { name: '用户昵称' }).fill('杨继昆');
-await page.getByRole('button', { name: '查询' }).click();
-await page.getByRole('button', { name: '修改' }).click();
-await page.getByRole('button', { name: '同步' }).click();</code></pre>
+                  <pre id="recorded-code"><code>await page.goto('https://funning0423.github.io/playwright-agent-training/#photo-demo');
+await page.getByRole('searchbox', { name: '图片名称' }).fill('海岸日落');
+await page.getByRole('button', { name: '查询相册' }).click();
+await page.getByRole('button', { name: '选择 海岸日落', exact: true }).click();</code></pre>
+
                 </div>
               </section>
               <section class="tab-pane" role="tabpanel" data-tab-panel="optimized">
@@ -323,30 +366,24 @@ await page.getByRole('button', { name: '同步' }).click();</code></pre>
                     <span>Agent 工程化增强</span>
                     <button type="button" class="copy-button" data-copy-target="optimized-code">复制代码</button>
                   </div>
-                  <pre id="optimized-code"><code>const targetRows = page.getByRole('row').filter({ hasText: teacherName });
-const count = await targetRows.count();
+                  <pre id="optimized-code"><code>const name = '海岸日落';
+await page.goto('https://funning0423.github.io/playwright-agent-training/#photo-demo');
+await page.getByRole('searchbox', { name: '图片名称' }).fill(name);
+await page.getByRole('button', { name: '查询相册' }).click();
+const status = page.locator('#photo-status');
+await expect(status).toHaveText('找到 1 项');
+await page.getByRole('button', { name: '选择 ' + name, exact: true }).click();
+await expect(status).toHaveText('已选中：' + name);</code></pre>
 
-if (count === 0) {
-  throw new Error(`未找到老师：${teacherName}`);
-}
-
-if (count > 1) {
-  throw new Error(`存在多个同名结果，禁止默认选择第一条：${teacherName}`);
-}
-
-const targetRow = targetRows.first();
-await expect(targetRow).toContainText(teacherName);
-await targetRow.getByRole('button', { name: '修改' }).click();
-await page.getByRole('button', { name: '同步' }).click();</code></pre>
                 </div>
               </section>
               <section class="tab-pane" role="tabpanel" data-tab-panel="reason">
                 <article class="explain-card keynote-explain">
                   <h3>两段代码的核心区别</h3>
                   <ul class="clean-list">
-                    <li><strong>录制代码</strong>（左边）是你操作的原始记录，包括登录、点击、跳转——这些是不能改的流程事实。</li>
-                    <li><strong>Agent 优化后</strong>（右边）在此基础上增加了：参数化输入、搜索结果唯一性校验、异常时自动阻断、成功后验证提示。</li>
-                    <li><strong>底线</strong>：如果 Agent 把自动登录改成了手动扫码，或者默认选了第一条搜索结果——这不是”优化”，而是错误，需要在 Prompt 里明确禁止。</li>
+                    <li><strong>录制片段</strong>记录一次查询和选择。两段代码均放在 Playwright Test 的测试函数内，增强版需导入 expect。</li>
+                    <li><strong>增强版</strong>把图片名称提成变量，选择前核对结果数量，选择后核对状态文字。</li>
+                    <li><strong>试试边界</strong>把名称换成「林间小径」，断言会在选择前失败，避免误选同名照片。</li>
                   </ul>
                 </article>
               </section>
@@ -359,18 +396,18 @@ await page.getByRole('button', { name: '同步' }).click();</code></pre>
             <div class="section-badge">05</div>
             <p class="eyebrow">05 · 生成 Prompt 交给 Agent</p>
             <h2>填好这张表，一键生成 Agent 能看懂的指令。</h2>
-            <p>你不需要会写 Prompt——下面的表单会帮你把业务信息组织成 Agent 需要的格式。填完点"生成"，把结果复制给 Agent 就行。信息越完整，Agent 给出的脚本越靠谱。</p>
+            <p>只粘贴脱敏后的演示代码。草稿仅在当前页面中使用，刷新会重置。复制给 Agent 之前，请检查每一行，移除凭据、个人信息和内部链接。</p>
           </div>
 
           <div class="prompt-layout">
-            <form class="prompt-form" id="prompt-form">
+            <form class="prompt-form" id="prompt-form" autocomplete="off">
               <label>
                 <span>工作流名称</span>
-                <input name="workflowName" type="text" value="直播老师权限同步" />
+                <input name="workflowName" type="text" value="相册图片检索" />
               </label>
               <label>
                 <span>业务目标</span>
-                <textarea name="goal" rows="3">根据老师信息找到准确账号并执行权限同步</textarea>
+                <textarea name="goal" rows="3">根据图片名称查找并选择唯一匹配的照片</textarea>
               </label>
               <div class="tag-editor">
                 <div class="tag-header">
@@ -378,39 +415,39 @@ await page.getByRole('button', { name: '同步' }).click();</code></pre>
                   <button type="button" class="mini-button" id="add-input-tag">新增参数</button>
                 </div>
                 <div class="tag-list" id="input-tags"></div>
-                <input id="input-tag-entry" type="text" placeholder="输入后回车，例如：老师姓名" />
+                <input id="input-tag-entry" type="text" placeholder="输入后回车，例如：图片名称" />
               </div>
               <label>
                 <span>业务判断规则</span>
-                <textarea name="rules" rows="4">零条停止、多条校准、无法唯一匹配则停止</textarea>
+                <textarea name="rules" rows="4">仅匹配一项时选择，零项或重名时停止</textarea>
               </label>
               <label>
                 <span>成功标准</span>
-                <textarea name="successCriteria" rows="3">出现明确同步成功提示</textarea>
+                <textarea name="successCriteria" rows="3">显示“已选中：”和目标图片名称</textarea>
               </label>
               <label>
                 <span>人工介入策略</span>
-                <input name="manualPolicy" type="text" value="默认不允许" />
+                <input name="manualPolicy" type="text" value="出现异常时停止并报告" />
               </label>
               <label>
                 <span>运行模式</span>
-                <input name="runMode" type="text" value="Headless，从登录开始全自动" />
+                <input name="runMode" type="text" value="仅在演示相册运行" />
               </label>
               <label>
                 <span>输出结果</span>
-                <textarea name="output" rows="3">成功名单、失败名单、失败原因、日志</textarea>
+                <textarea name="output" rows="3">选中结果或停止原因</textarea>
               </label>
               <label>
                 <span>额外限制</span>
-                <textarea name="extraLimits" rows="2">不得新增扫码、不得默认第一条</textarea>
+                <textarea name="extraLimits" rows="2">只使用虚构样本，不得默认选择第一条</textarea>
               </label>
               <label>
                 <span>录制代码</span>
-                <textarea name="recordedCode" rows="10">await page.goto('https://edu-admin.qlchat.com/login?...');
-await page.getByRole('img').click();
-await page.getByRole('button', { name: '同意协议（4s）' }).click();
-await page.goto('https://login.work.weixin.qq.com/...');
-await page.getByRole('link', { name: '继续在浏览器中登录访问' }).click();</textarea>
+                <textarea name="recordedCode" rows="10">await page.goto('https://funning0423.github.io/playwright-agent-training/#photo-demo');
+await page.getByRole('searchbox', { name: '图片名称' }).fill('海岸日落');
+await page.getByRole('button', { name: '查询相册' }).click();
+await page.getByRole('button', { name: '选择 海岸日落', exact: true }).click();</textarea>
+
               </label>
               <div class="form-actions">
                 <button type="button" class="primary-button" id="generate-prompt">生成 Agent 输入</button>
@@ -441,7 +478,7 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
             <div class="section-badge">06</div>
             <p class="eyebrow">06 · 封装成 Skill 并安装</p>
             <h2>脚本跑通了？打包成 Skill，让所有人都能用。</h2>
-            <p>Skill 就是一个包含脚本、Prompt 和说明文档的文件夹。封装好之后，团队里任何人都可以安装到自己的智能体上，用自然语言直接调用。下面选择你团队用的智能体平台，查看对应的安装方式。</p>
+            <p>Skill 就是一个包含脚本、Prompt 和说明文档的文件夹。不同平台对目录结构和运行环境的要求各有差异。下面列出常见平台及其文档入口。</p>
           </div>
 
           <div class="interactive-panel" data-switcher>
@@ -465,7 +502,7 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
                   <img class="panel-icon" src="img/openclaw.svg" alt="OpenClaw logo" width="48" height="48">
                   <strong>OpenClaw</strong>
                 </div>
-                <p>开源的本地 AI 助手，支持 Shell 命令、文件管理和浏览器控制。适合通用 Agent 工作流——把脚本和说明整理成 Skill 后，任何 OpenClaw 用户都能直接安装复用。</p>
+                <p>开源的本地 AI 助手，支持 Shell 命令、文件管理和浏览器控制。适合通用 Agent 工作流——把脚本和说明整理成 Skill 后，请在目标环境中验证依赖和运行权限。</p>
                 <p><a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener" style="color: var(--color-primary); font-weight: 600;">GitHub 官方仓库 →</a></p>
               </article>
               <article class="switch-panel" data-switch-panel="hermes">
@@ -524,7 +561,7 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
             <div class="section-badge">07</div>
             <p class="eyebrow">07 · 真实运行验证</p>
             <h2>最后一步：让 Agent 真的跑一遍。</h2>
-            <p>代码写完不算完——你需要让 Agent 在真实环境里执行一次完整流程，亲眼看到成功结果。下面是验证时要逐项确认的检查清单。</p>
+            <p>在练习环境中验证脚本，依次测试唯一结果、零结果和重名。请根据实测结果手动标记下方状态。</p>
           </div>
 
           <div class="review-layout">
@@ -532,10 +569,10 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
               <article class="feature-card keynote-feature">
                 <h3>上线前审核清单</h3>
                 <div class="checklist" id="review-checklist">
-                  <label><input type="checkbox" name="preserveLoginFlow" /> 保留自动登录与协议确认，不得改成人工扫码</label>
+                  <label><input type="checkbox" name="useSampleData" /> 只使用虚构样本，不输入个人信息或凭据</label>
                   <label><input type="checkbox" name="noFirstResultAssumption" /> 禁止默认选择第一条搜索结果</label>
-                  <label><input type="checkbox" name="handleDuplicateNames" /> 必须处理重名校准，无法唯一匹配时停止</label>
-                  <label><input type="checkbox" name="verifySuccessSignal" /> 必须验证明确的同步成功提示</label>
+                  <label><input type="checkbox" name="handleDuplicateNames" /> 必须处理重名情况，无法唯一匹配时停止</label>
+                  <label><input type="checkbox" name="verifySuccessSignal" /> 必须核对最终选中的图片名称</label>
                 </div>
                 <div class="review-summary" id="review-summary" aria-live="polite"></div>
               </article>
@@ -545,14 +582,14 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
               <div class="status-board-header">
                 <div>
                   <p class="eyebrow">流程跑通看板</p>
-                  <h3>让 Agent 真实执行一遍</h3>
+                  <h3>记录本次验证结果</h3>
                 </div>
                 <button type="button" class="ghost-button" id="reset-test-status">重置</button>
               </div>
               <div class="test-grid" id="test-grid">
-                <article class="test-card" data-test-key="login">
-                  <strong>登录链路</strong>
-                  <p>能否完整进入目标业务后台。</p>
+                <article class="test-card" data-test-key="album">
+                  <strong>打开相册</strong>
+                  <p>能否进入相册练习区。</p>
                   <div class="status-actions">
                     <button type="button" data-status="pending">未测</button>
                     <button type="button" data-status="passed">通过</button>
@@ -569,8 +606,8 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
                   </div>
                 </article>
                 <article class="test-card" data-test-key="dryrun">
-                  <strong>Dry Run</strong>
-                  <p>是否能在不落库的情况下验证完整流程。</p>
+                  <strong>零结果</strong>
+                  <p>查询「星空」时是否停止选择。</p>
                   <div class="status-actions">
                     <button type="button" data-status="pending">未测</button>
                     <button type="button" data-status="passed">通过</button>
@@ -578,7 +615,7 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
                   </div>
                 </article>
                 <article class="test-card" data-test-key="single">
-                  <strong>单次真实执行</strong>
+                  <strong>单次选择</strong>
                   <p>是否出现明确成功信号。</p>
                   <div class="status-actions">
                     <button type="button" data-status="pending">未测</button>
@@ -587,8 +624,8 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
                   </div>
                 </article>
                 <article class="test-card" data-test-key="batch">
-                  <strong>后续调优</strong>
-                  <p>出现问题后，直接指出并继续让 Agent 迭代。</p>
+                  <strong>重名结果</strong>
+                  <p>查询「林间小径」时是否停止选择。</p>
                   <div class="status-actions">
                     <button type="button" data-status="pending">未测</button>
                     <button type="button" data-status="passed">通过</button>
@@ -647,7 +684,7 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
             <article class="mistake-card">
               <span class="mistake-label good">正解</span>
               <strong>跑通后立刻封装 Skill</strong>
-              <p>把成功的脚本、Prompt 和说明文档整理进 Skill 目录，让团队任何人都能一键复用。</p>
+              <p>把成功的脚本、Prompt 和说明文档整理进 Skill 目录，说明安装条件和适用范围。</p>
             </article>
           </div>
         </section>
@@ -671,13 +708,13 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
             </article>
             <article class="tip-card">
               <div class="tip-icon">3</div>
-              <h3>用真实数据测试</h3>
-              <p>测试时使用贴近真实环境的数据，避免用”test123”这类假数据掩盖潜在问题。</p>
+              <h3>用虚构样本覆盖边界</h3>
+              <p>分别验证零条、一条和多条结果，确认脚本只在唯一匹配时继续。</p>
             </article>
             <article class="tip-card">
               <div class="tip-icon">4</div>
               <h3>Prompt 要写禁止项</h3>
-              <p>告诉 Agent 不能做什么比告诉它该做什么更重要——禁止扫码、禁止默认第一条。</p>
+              <p>明确哪些操作需要确认，哪些情况必须停止。不要默认选择第一条。</p>
             </article>
             <article class="tip-card">
               <div class="tip-icon">5</div>
@@ -696,25 +733,25 @@ await page.getByRole('link', { name: '继续在浏览器中登录访问' }).clic
             <article class="faq-item">
               <button class="faq-question" type="button">我不会写代码，能用这套方法吗？</button>
               <div class="faq-answer">
-                <p>完全可以。录制不需要写代码，Playwright 会自动生成代码。后续的工程化由 Agent 完成，你只需要在 Prompt 里写清楚业务规则和限制即可。封装 Skill 的步骤也有模板，照着填写就行。</p>
+                <p>完全可以。录制不需要写代码，Playwright 会自动生成代码。后续的工程化由 Agent 完成，你只需要在 Prompt 里写清楚业务规则和限制即可。封装时可参考目录示例，还需按所用平台的规范补充说明和测试。</p>
               </div>
             </article>
             <article class="faq-item">
               <button class="faq-question" type="button">录制的代码和 Agent 生成的代码冲突怎么办？</button>
               <div class="faq-answer">
-                <p>核心原则是：录制代码是已验证的事实，Agent 只能在此基础上增强，不能改变流程事实。如果 Agent 把自动登录改成了扫码，或者把搜索逻辑改了，那就是 Agent 犯了错，需要在 Prompt 里明确禁止这些行为。</p>
+                <p>先逐步回放并核对录制片段。若结果与预期不符，检查定位方式、数据和等待条件，再补充异常处理规则。</p>
               </div>
             </article>
             <article class="faq-item">
               <button class="faq-question" type="button">Skill 封装后怎么分享给团队？</button>
               <div class="faq-answer">
-                <p>把 Skill 目录放到团队共享的代码仓库或内部工具平台即可。不同的智能体平台（OpenClaw、Hermes、Work Buddy）有各自的安装方式，但核心都是指定 Skill 目录路径。团队成员安装后，直接用自然语言调用即可。</p>
+                <p>分享前请移除凭据和私人数据，注明依赖版本、运行权限和测试样本。请接收方按对应平台的说明安装，再用虚构数据验证。</p>
               </div>
             </article>
             <article class="faq-item">
               <button class="faq-question" type="button">一个 Skill 能处理多少种场景？</button>
               <div class="faq-answer">
-                <p>建议一个 Skill 只解决一个明确的业务问题。如果场景差异大（比如不同系统的权限同步），拆成多个 Skill 更好维护。可以通过参数化来覆盖同一流程的不同输入情况。</p>
+                <p>建议一个 Skill 只解决一个明确的问题。流程相同、输入不同的情况可以用参数处理。</p>
               </div>
             </article>
           </div>

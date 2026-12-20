@@ -39,7 +39,7 @@ ${inputLines}
 # 输出结果
 ${draft.output}
 
-# 已验证操作
+# 录制参考
 \`\`\`ts
 ${draft.recordedCode}
 \`\`\`
@@ -48,8 +48,8 @@ ${draft.recordedCode}
 ${draft.rules}
 
 # 不允许修改的流程事实
-- 录制中已经成功执行的步骤必须保留
-- 不得擅自增加人工扫码、手动登录或授权
+- 先核对录制步骤和预期结果
+- 不得绕过授权或输入真实凭据
 - 不得默认选择搜索结果第一条
 ${draft.extraLimits ? `- ${draft.extraLimits}` : ""}
 
